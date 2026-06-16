@@ -1,0 +1,384 @@
+/* =========================================
+   1. GLOBAL RESET & TYPOGRAPHY
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+
+.neon-text {
+  color: #ccff00;
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.loading-placeholder {
+  color: #666;
+  font-style: italic;
+}
+
+/* =========================================
+   2. NAVBAR
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  background-color: rgba(10, 10, 10, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 2rem;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ccff00;
+}
+
+.hire-btn {
+  border: 1px solid #ccff00;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  color: #ccff00 !important;
+}
+
+.hire-btn:hover {
+  background-color: #ccff00;
+  color: #000 !important;
+}
+
+/* =========================================
+   3. HERO SECTION (UPDATED FOR SPLIT TWO-COLUMN VIEW)
+   ========================================= */
+.hero {
+  display: flex;
+  flex-direction: row;            /* Side-by-side positioning */
+  align-items: center;
+  justify-content: space-between;
+  min-height: 85vh;
+  text-align: left;               /* Text aligned left */
+  padding: 4rem 8%;
+  gap: 4rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;        /* Anchors inline children to the left */
+  flex: 1;
+}
+
+.hero-badge {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #aaa;
+}
+
+.hero-title {
+  font-size: 4.2rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  max-width: 700px;
+  text-align: left;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #888;
+  max-width: 580px;
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+/* Stats Counter Row positioned left */
+.stats-row {
+  display: flex;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.stat-card h2 {
+  font-size: 3rem;
+  color: #ccff00;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+  font-size: 0.8rem;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+/* Perfect Circle Frame on Right Side */
+.profile-img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;             /* Pure clean circle */
+  object-fit: cover;
+  object-position: center 7%;    /* Adjusts alignment to fit face features perfectly */
+  background-color: #000;
+  border: 3px solid #ccff00;
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.2);
+  flex-shrink: 0;                 /* Stops image shrinking on medium viewports */
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Optional: Adds a cool floating effect to your picture */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* =========================================
+   4. RECENT WORK & SERVICES GRIDS
+   ========================================= */
+.portfolio-section, .services-section, .about-section {
+  padding: 6rem 5%;
+}
+
+.projects-grid, .services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.project-card, .service-card {
+  background-color: #111;
+  border: 1px solid #222;
+  padding: 2.5rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover, .service-card:hover {
+  transform: translateY(-5px);
+  border-color: #ccff00;
+}
+
+.project-card h3, .service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-card p, .service-card p {
+  color: #999;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-link {
+  color: #ccff00;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.service-number {
+  font-size: 2rem;
+  color: #333;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   5. ABOUT & SKILLS
+   ========================================= */
+.about-text {
+  font-size: 1.1rem;
+  color: #aaa;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+  text-align: center;
+}
+
+.skills-heading {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.skills-tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skill-tag {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  color: #ccc;
+  transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+  border-color: #ccff00;
+  color: #ccff00;
+}
+
+/* =========================================
+   6. CONTACT SECTION
+   ========================================= */
+.contact-section {
+  padding: 6rem 5%;
+  background-color: #050505;
+  border-top: 1px solid #222;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-info h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.contact-meta-item {
+  font-size: 1.2rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.contact-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+  width: 100%;
+  padding: 1.2rem;
+  background-color: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form-container textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+  border-color: #ccff00;
+}
+
+.send-btn {
+  background-color: #ccff00;
+  color: #000;
+  border: none;
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.send-btn:hover {
+  background-color: #aadd00;
+}
+
+.form-status-message {
+  margin-top: 1rem;
+  color: #ccff00;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. RESPONSIVE DESIGN (MOBILE ADAPTIVE)
+   ========================================= */
+@media (max-width: 968px) {
+  .hero {
+    flex-direction: column-reverse; /* Places profile image on top, text details below */
+    text-align: center;
+    padding: 3rem 5%;
+    gap: 2.5rem;
+  }
+
+  .hero-content {
+    align-items: center;          /* Responsive center layout for smaller monitors */
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    justify-content: center;      /* Centers counts row on mobile viewports */
+    gap: 2rem;
+  }
+
+  .profile-img {
+    width: 250px;                 /* Slightly scales down image footprint */
+    height: 250px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-links {
+    display: none; 
+  }
+}

@@ -1,0 +1,14 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Prevents any accidental horizontal scrolling */
+  background-color: #0a0a0a; /* Matches your dark theme */
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: 100%; /* This is the magic line that removes the Vite squeeze */
+}
